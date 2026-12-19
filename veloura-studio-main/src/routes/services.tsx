@@ -1,0 +1,7 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { Button } from '@/components/ui/button';
+import { PageHeading, ServiceCard, AppointmentBand } from '@/components/salon/common';
+import { services, pageHead } from '@/data/salon';
+export const Route = createFileRoute('/services')({head:()=>pageHead('Our Services','Explore signature haircuts, color, makeup, facials, nail art and spa treatments at Veloura Studio.'),component:Services});
+function Services(){const [category,setCategory]=useState('All');return <><PageHeading eyebrow="The treatment collection" title="Your beauty, your way." description="From an effortless new look to a deeply restorative ritual. Discover a little care, thoughtfully tailored to you."/><section className="container page-content"><div className="filters" aria-label="Filter services">{['All','Hair','Makeup','Skin','Nails','Wellness'].map(item=><Button key={item} variant="filter" aria-pressed={category===item} onClick={()=>setCategory(item)}>{item==='All'?'All services':item}</Button>)}</div><div className="service-grid">{services.filter(service=>category==='All'||service.category===category).map(service=><ServiceCard key={service.id} service={service}/>)}</div><p className="demo-note mt-8">Prices and durations are illustrative starting estimates for this portfolio demo. Your personal consultation would determine the final treatment plan.</p></section><AppointmentBand/></>;}
